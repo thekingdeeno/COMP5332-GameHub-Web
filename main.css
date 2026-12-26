@@ -80,17 +80,18 @@ p {
   text-align: center;
 }
 
-/* 3. HEADER */
+/* HEADER */
 
 header {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  justify-content: flex-start;
+  gap: 2rem;
 
   width: 100%;
   min-height: 6rem;
-  padding: 1rem 2rem;
+  padding: 0.5rem 1.5rem;
 
   background: var(--primary);
   border: 0.5rem groove var(--green);
@@ -98,14 +99,32 @@ header {
 
 header h1 {
   white-space: nowrap;
+  margin: 0;
+  flex-shrink: 0;
 }
 
-.logo {
-  height: 6rem;
-  max-width: 100%;
-  object-fit: contain;
+/* NAVIGATION */
+
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
 }
 
+header nav a {
+  display: inline-block;
+  padding: 0.6rem 0.8rem;
+  color: var(--white);
+  background: var(--card);
+  border: 1px solid var(--green);
+  border-radius: 0.8rem;
+  font-size: clamp(0.85rem, 1.2vw, 1.2rem);
+  text-decoration: none;
+  transition: 0.3s ease;
+}
 /* 4. NAVIGATION */
 
 header nav {
@@ -131,17 +150,6 @@ header nav a {
 
   transition: 0.3s ease;
 }
-
-header nav a:visited {
-  color: var(--white);
-}
-
-header nav a:hover {
-  color: var(--green-light);
-  background: var(--green);
-  border-color: var(--green-light);
-}
-
 /* 5. MAIN SECTIONS */
 
 main section {
@@ -636,9 +644,10 @@ footer ul li a:hover {
 
 @media (min-width: 600px) and (max-width: 1199px) {
   header {
-    flex-direction: column;
-    justify-content: center;
-    padding: 1rem;
+    flex-direction: row;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
 
   header nav {
@@ -682,10 +691,6 @@ footer ul li a:hover {
 
   header h1 {
     font-size: 1.6rem;
-  }
-
-  .logo {
-    height: 4rem;
   }
 
   main {
