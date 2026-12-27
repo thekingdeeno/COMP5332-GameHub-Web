@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub - Forums</title>
+
+    <link rel="stylesheet" href="./main.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <h1>GameHub</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="games.html">Games</a>
+            <a href="forums.html">Forums</a>
+            <a href="rankings.html">Rankings</a>
+            <a href="friends.html">Friends</a>
+            <a href="profile.html">Profile</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Forums heading -->
+        <section>
+            <h2>GameHub Forums</h2>
+            <p>Join discussions, share ideas and connect with other gamers.</p>
+        </section>
+
+        <!-- Create a post -->
+        <section>
+            <h2>Create a Discussion</h2>
+
+            <form>
+                <div>
+                    <label for="post-title">Discussion Title:</label>
+                    <input
+                        type="text"
+                        id="post-title"
+                        name="post-title"
+                        placeholder="Enter discussion title"
+                        required>
+                </div>
+
+                <div>
+                    <label for="post-content">Your Message:</label>
+                    <textarea
+                        id="post-content"
+                        name="post-content"
+                        rows="5"
+                        placeholder="Write your discussion here..."
+                        required></textarea>
+                </div>
+
+                <button type="submit">Create Post</button>
+            </form>
+        </section>
+
+        <!-- Discussion listings -->
+        <section>
+            <h2>Recent Discussions</h2>
+
+            <article>
+                <h3>Discussion 1</h3>
+                <p>Discussion content will appear here.</p>
+                <a href="#">View Discussion</a>
+            </article>
+
+            <article>
+                <h3>Discussion 2</h3>
+                <p>Discussion content will appear here.</p>
+                <a href="#">View Discussion</a>
+            </article>
+
+            <article>
+                <h3>Discussion 3</h3>
+                <p>Discussion content will appear here.</p>
+                <a href="#">View Discussion</a>
+            </article>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GameHub - Gaming Community</p>
+    </footer>
+
+</body>
+</html>
