@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub - Profile</title>
+
+    <link rel="stylesheet" href="../../main.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>GameHub</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="../home/index.html">Home</a>
+            <a href="../games/games.html">Games</a>
+            <a href="../forums/forums.html">Forums</a>
+            <a href="../rankings/rankings.html">Rankings</a>
+            <a href="../friends/friends.html">Friends</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../moderation/moderation.html" data-mod-only hidden>Moderation</a>
+            <a href="../auth/login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2 id="profile-heading">My Profile</h2>
+            <p>View your GameHub account information and gaming activity.</p>
+        </section>
+
+        <section>
+            <h2>Player Information</h2>
+
+            <p id="profile-message" class="form-message" role="alert" hidden></p>
+            <p id="profile-loading">Loading profile...</p>
+
+            <article id="profile-details" hidden>
+                <img id="profile-avatar" alt="Profile picture" width="96" height="96" hidden>
+
+                <!-- Only shown on your own profile -->
+                <form id="avatar-form" novalidate hidden>
+                    <label for="avatar-file">Change profile picture:</label>
+                    <input type="file" id="avatar-file" name="avatar-file" accept="image/jpeg,image/png,image/webp,image/gif">
+                    <button type="submit" id="avatar-button">Upload</button>
+                    <p id="avatar-message" class="form-message" role="alert" hidden></p>
+                </form>
+
+                <h3>Username</h3>
+                <p id="profile-username"></p>
+
+                <h3>About Me</h3>
+                <p id="profile-bio"></p>
+
+                <!-- Only shown on your own profile -->
+                <div id="profile-private-fields">
+                    <h3>Email Address</h3>
+                    <p id="profile-email"></p>
+
+                    <h3>Role</h3>
+                    <p id="profile-role"></p>
+
+                    <h3>Account Status</h3>
+                    <p id="profile-status"></p>
+
+                    <h3>Profile Visibility</h3>
+                    <p id="profile-visibility"></p>
+                </div>
+            </article>
+        </section>
+
+        <section>
+            <h2 id="collection-heading">My Game Collection</h2>
+
+            <p id="collection-message" class="form-message" role="alert" hidden></p>
+            <p id="collection-loading">Loading collection...</p>
+            <p id="collection-empty" hidden></p>
+
+            <div id="collection-list"></div>
+        </section>
+
+        <section>
+            <h2>My Reviews</h2>
+            <p>Your submitted game reviews will appear here.</p>
+        </section>
+
+        <section>
+            <h2>My Friends</h2>
+            <p>Your friends list will appear here.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GameHub - Gaming Community</p>
+    </footer>
+
+    <script type="module" src="./profile.js"></script>
+
+    <script type="module" src="../../nav.js"></script>
+
+</body>
+</html>

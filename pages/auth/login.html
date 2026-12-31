@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub - Login</title>
+
+    <link rel="stylesheet" href="../../main.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>GameHub</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="../home/index.html">Home</a>
+            <a href="../games/games.html">Games</a>
+            <a href="../forums/forums.html">Forums</a>
+            <a href="../rankings/rankings.html">Rankings</a>
+            <a href="../friends/friends.html">Friends</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../moderation/moderation.html" data-mod-only hidden>Moderation</a>
+            <a href="../auth/login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Login to GameHub</h2>
+            <p>Welcome back! Enter your account details to log in.</p>
+        </section>
+
+        <section>
+            <h2>Account Login</h2>
+
+            <p id="form-message" class="form-message" role="alert" hidden></p>
+
+            <form id="login-form" method="post" novalidate>
+                <div>
+                    <label for="email">Email Address:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="username"
+                        placeholder="Enter your email address"
+                        required>
+                    <p class="field-error" data-error-for="email"></p>
+                </div>
+
+                <div>
+                    <label for="password">Password:</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="current-password"
+                        placeholder="Enter your password"
+                        required>
+                    <p class="field-error" data-error-for="password"></p>
+                </div>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p>Don't have an account? <a href="../auth/register.html">Register here</a>.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GameHub - Gaming Community</p>
+    </footer>
+
+    <script type="module">
+        import { validateLogin, login } from "./auth.js";
+
+        const form = document.getElementById("login-form");
+        const message = document.getElementById("form-message");
+        const submit = form.querySelector("button[type=submit]");
+        const FIELDS = ["email", "password"];
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = `form-message ${type}`;
+            message.hidden = false;
+        }
+
+        function setFieldError(name, text) {
+            form.querySelector(`[data-error-for="${name}"]`).textContent = text || "";
+        }
+
+        function clearErrors() {
+            message.hidden = true;
+            FIELDS.forEach((name) => setFieldError(name, ""));
+        }
+
+        if (new URLSearchParams(location.search).get("registered")) {
+            showMessage("Account created! Log in to continue.", "success");
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            clearErrors();
+
+            const values = {
+                email: form.elements.email.value.trim(),
+                password: form.elements.password.value,
+            };
+
+            const errors = validateLogin(values);
+            if (Object.keys(errors).length) {
+                Object.entries(errors).forEach(([name, text]) => setFieldError(name, text));
+                return;
+            }
+
+            submit.disabled = true;
+            submit.textContent = "Logging in...";
+
+            const result = await login(values.email, values.password);
+
+            if (result.status) {
+                location.href = "../home/index.html";
+                return;
+            }
+
+            if (result.field && FIELDS.includes(result.field)) setFieldError(result.field, result.message);
+            else showMessage(result.message || "Login failed", "error");
+
+            submit.disabled = false;
+            submit.textContent = "Login";
+        });
+    </script>
+
+    <script type="module" src="../../nav.js"></script>
+
+</body>
+</html>

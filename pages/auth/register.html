@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub - Register</title>
+
+    <link rel="stylesheet" href="../../main.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>GameHub</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="../home/index.html">Home</a>
+            <a href="../games/games.html">Games</a>
+            <a href="../forums/forums.html">Forums</a>
+            <a href="../rankings/rankings.html">Rankings</a>
+            <a href="../friends/friends.html">Friends</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../moderation/moderation.html" data-mod-only hidden>Moderation</a>
+            <a href="../auth/login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Create a GameHub Account</h2>
+            <p>Join GameHub and connect with other gamers.</p>
+        </section>
+
+        <section>
+            <h2>Register</h2>
+
+            <p id="form-message" class="form-message" role="alert" hidden></p>
+
+            <form id="register-form" method="post" novalidate>
+                <div>
+                    <label for="username">Username:</label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        autocomplete="username"
+                        placeholder="Choose a username"
+                        required>
+                    <p class="field-error" data-error-for="username"></p>
+                </div>
+
+                <div>
+                    <label for="email">Email Address:</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        placeholder="Enter your email address"
+                        required>
+                    <p class="field-error" data-error-for="email"></p>
+                </div>
+
+                <div>
+                    <label for="password">Password:</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="new-password"
+                        placeholder="Create a password"
+                        required>
+                    <p class="field-error" data-error-for="password"></p>
+                </div>
+
+                <div>
+                    <label for="confirm-password">Confirm Password:</label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm-password"
+                        autocomplete="new-password"
+                        placeholder="Confirm your password"
+                        required>
+                    <p class="field-error" data-error-for="confirm-password"></p>
+                </div>
+
+                <button type="submit">Create Account</button>
+            </form>
+
+            <p>Already have an account? <a href="../auth/login.html">Login here</a>.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GameHub - Gaming Community</p>
+    </footer>
+
+    <script type="module">
+        import { validateSignup, signup } from "./auth.js";
+
+        const form = document.getElementById("register-form");
+        const message = document.getElementById("form-message");
+        const submit = form.querySelector("button[type=submit]");
+        // API / validator field name -> input name in this form
+        const INPUT_NAMES = {
+            username: "username",
+            email: "email",
+            password: "password",
+            confirmPassword: "confirm-password",
+        };
+
+        function showMessage(text, type) {
+            message.textContent = text;
+            message.className = `form-message ${type}`;
+            message.hidden = false;
+        }
+
+        function setFieldError(field, text) {
+            const el = form.querySelector(`[data-error-for="${INPUT_NAMES[field]}"]`);
+            if (el) el.textContent = text || "";
+        }
+
+        function clearErrors() {
+            message.hidden = true;
+            Object.keys(INPUT_NAMES).forEach((field) => setFieldError(field, ""));
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            clearErrors();
+
+            const values = {
+                username: form.elements.username.value.trim(),
+                email: form.elements.email.value.trim(),
+                password: form.elements.password.value,
+                confirmPassword: form.elements["confirm-password"].value,
+            };
+
+            const errors = validateSignup(values);
+            if (Object.keys(errors).length) {
+                Object.entries(errors).forEach(([field, text]) => setFieldError(field, text));
+                return;
+            }
+
+            submit.disabled = true;
+            submit.textContent = "Creating account...";
+
+            const result = await signup(values.username, values.email, values.password);
+
+            if (result.status) {
+                location.href = "./login.html?registered=1";
+                return;
+            }
+
+            if (result.field && result.field in INPUT_NAMES) setFieldError(result.field, result.message);
+            else showMessage(result.message || "Sign up failed", "error");
+
+            submit.disabled = false;
+            submit.textContent = "Create Account";
+        });
+    </script>
+
+    <script type="module" src="../../nav.js"></script>
+
+</body>
+</html>

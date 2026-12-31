@@ -7,7 +7,7 @@
 
     <title>GameHub - Games</title>
 
-    <link rel="stylesheet" href="./main.css">
+    <link rel="stylesheet" href="../../main.css">
 </head>
 
 <body>
@@ -17,13 +17,14 @@
         <h1>GameHub</h1>
 
         <nav aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="games.html">Games</a>
-            <a href="forums.html">Forums</a>
-            <a href="rankings.html">Rankings</a>
-            <a href="friends.html">Friends</a>
-            <a href="profile.html">Profile</a>
-            <a href="login.html">Login</a>
+            <a href="../home/index.html">Home</a>
+            <a href="../games/games.html">Games</a>
+            <a href="../forums/forums.html">Forums</a>
+            <a href="../rankings/rankings.html">Rankings</a>
+            <a href="../friends/friends.html">Friends</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../moderation/moderation.html" data-mod-only hidden>Moderation</a>
+            <a href="../auth/login.html">Login</a>
         </nav>
     </header>
 
@@ -39,12 +40,13 @@
         <section>
             <h2>Find a Game</h2>
 
-            <form>
+            <form id="games-search-form" novalidate>
                 <label for="game-search">Search games:</label>
                 <input
                     type="search"
                     id="game-search"
                     name="game-search"
+                    autocomplete="off"
                     placeholder="Enter a game name">
 
                 <button type="submit">Search</button>
@@ -55,23 +57,11 @@
         <section>
             <h2>Available Games</h2>
 
-            <article>
-                <h3>Game 1</h3>
-                <p>Game description will appear here.</p>
-                <a href="#">View Game Details</a>
-            </article>
+            <p id="games-message" class="form-message" role="alert" hidden></p>
+            <p id="games-loading">Loading games...</p>
+            <p id="games-count"></p>
 
-            <article>
-                <h3>Game 2</h3>
-                <p>Game description will appear here.</p>
-                <a href="#">View Game Details</a>
-            </article>
-
-            <article>
-                <h3>Game 3</h3>
-                <p>Game description will appear here.</p>
-                <a href="#">View Game Details</a>
-            </article>
+            <div id="games-list"></div>
 
         </section>
 
@@ -80,6 +70,10 @@
     <footer>
         <p>GameHub - Gaming Community</p>
     </footer>
+
+    <script type="module" src="./games.js"></script>
+
+    <script type="module" src="../../nav.js"></script>
 
 </body>
 </html>

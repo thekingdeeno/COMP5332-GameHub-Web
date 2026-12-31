@@ -876,3 +876,75 @@ footer ul li a:hover {
     font-size: 0.9rem;
   }
 }
+
+
+/* ---------- Form feedback (login / register) ---------- */
+.field-error {
+    min-height: 1.1em;
+    margin: 4px 0 0;
+    font-size: 0.85rem;
+    color: #c62828;
+}
+
+.form-message {
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.form-message.error {
+    background: #fdecea;
+    color: #c62828;
+}
+
+.form-message.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.form-message[hidden] {
+    display: none;
+}
+
+
+/* 13. FRIEND CHAT */
+
+.chat-log {
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 1rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--green);
+  text-align: left;
+}
+
+.chat-log p {
+  margin: 0.4rem 0;
+  overflow-wrap: anywhere;
+}
+
+.chat-log .chat-mine {
+  text-align: right;
+}
+
+/* 14. HIDDEN ELEMENTS */
+
+/* Rules like "header nav a { display: inline-block }" would otherwise
+   override the hidden attribute and keep the element on screen */
+[hidden] {
+  display: none !important;
+}
+
+/* Collapsible sections (moderation page) */
+details > summary {
+    cursor: pointer;
+    list-style-position: inside;
+}
+
+details > summary h2 {
+    display: inline;
+}
+
+details[open] > summary {
+    margin-bottom: 1rem;
+}

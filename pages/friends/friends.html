@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub - Friends</title>
+
+    <link rel="stylesheet" href="../../main.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>GameHub</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="../home/index.html">Home</a>
+            <a href="../games/games.html">Games</a>
+            <a href="../forums/forums.html">Forums</a>
+            <a href="../rankings/rankings.html">Rankings</a>
+            <a href="../friends/friends.html">Friends</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../moderation/moderation.html" data-mod-only hidden>Moderation</a>
+            <a href="../auth/login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>My Friends</h2>
+            <p>Connect with other players in the GameHub community.</p>
+        </section>
+
+        <section>
+            <h2>Find Players</h2>
+
+            <form id="player-search-form" novalidate>
+                <label for="player-search">Search for players:</label>
+                <input
+                    type="search"
+                    id="player-search"
+                    name="player-search"
+                    autocomplete="off"
+                    placeholder="Enter a username">
+
+                <button type="submit" id="player-search-button">Search</button>
+            </form>
+
+            <p id="friends-message" class="form-message" role="alert" hidden></p>
+            <div id="player-result"></div>
+        </section>
+
+        <section>
+            <h2>My Friends List</h2>
+
+            <p id="friends-list-message" class="form-message" role="alert" hidden></p>
+            <p id="friends-loading">Loading friends...</p>
+            <p id="friends-empty" hidden></p>
+
+            <div id="friends-list"></div>
+        </section>
+
+        <!-- Opens when you press "Message" on a friend -->
+        <section id="chat-section" hidden>
+            <h2 id="chat-heading">Messages</h2>
+
+            <p id="chat-message" class="form-message" role="alert" hidden></p>
+            <p id="chat-empty" hidden>No messages yet. Say hello!</p>
+
+            <div id="chat-log" class="chat-log" aria-live="polite"></div>
+
+            <form id="chat-form" novalidate>
+                <label for="chat-input">Your message:</label>
+                <input type="text" id="chat-input" name="chat-input" autocomplete="off" placeholder="Write a message">
+
+                <button type="submit" id="chat-send">Send</button>
+                <button type="button" id="chat-refresh">Refresh</button>
+                <button type="button" id="chat-close">Close</button>
+            </form>
+        </section>
+
+        <section>
+            <h2>Friend Requests</h2>
+
+            <p id="requests-message" class="form-message" role="alert" hidden></p>
+            <p id="requests-loading">Loading requests...</p>
+            <p id="requests-empty" hidden></p>
+
+            <div id="requests-list"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GameHub - Gaming Community</p>
+    </footer>
+
+    <script type="module" src="./friends.js"></script>
+
+    <script type="module" src="../../nav.js"></script>
+
+</body>
+</html>

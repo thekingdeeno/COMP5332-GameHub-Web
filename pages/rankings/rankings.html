@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub - Rankings</title>
+
+    <link rel="stylesheet" href="../../main.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>GameHub</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="../home/index.html">Home</a>
+            <a href="../games/games.html">Games</a>
+            <a href="../forums/forums.html">Forums</a>
+            <a href="../rankings/rankings.html">Rankings</a>
+            <a href="../friends/friends.html">Friends</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../moderation/moderation.html" data-mod-only hidden>Moderation</a>
+            <a href="../auth/login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Game Rankings</h2>
+            <p>Pick a game to see how its players rank.</p>
+        </section>
+
+        <section>
+            <h2>Choose a Game</h2>
+
+            <form id="rankings-form" novalidate>
+                <label for="game-select">Game:</label>
+                <select id="game-select" name="game-select" disabled>
+                    <option value="">Loading games...</option>
+                </select>
+            </form>
+        </section>
+
+        <section>
+            <h2 id="leaderboard-heading">Leaderboard</h2>
+
+            <p id="rankings-message" class="form-message" role="alert" hidden></p>
+            <p id="rankings-loading" hidden>Loading rankings...</p>
+            <p id="rankings-empty">Select a game to view its leaderboard.</p>
+
+            <table id="rankings-table" hidden>
+                <thead>
+                    <tr>
+                        <th scope="col">Rank</th>
+                        <th scope="col">Player</th>
+                        <th scope="col">Score</th>
+                        <th scope="col">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="rankings-body"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GameHub - Gaming Community</p>
+    </footer>
+
+    <script type="module" src="./rankings.js"></script>
+
+    <script type="module" src="../../nav.js"></script>
+
+</body>
+</html>
