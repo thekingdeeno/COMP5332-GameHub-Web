@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub - Moderation</title>
+
+    <link rel="stylesheet" href="../../main.css">
+</head>
+
+<!-- data-mod-page: nav.js sends anyone who is not a moderator away from this page -->
+<body data-mod-page>
+
+    <header>
+        <h1>GameHub</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="../home/index.html">Home</a>
+            <a href="../games/games.html">Games</a>
+            <a href="../forums/forums.html">Forums</a>
+            <a href="../rankings/rankings.html">Rankings</a>
+            <a href="../friends/friends.html">Friends</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../moderation/moderation.html" data-mod-only hidden>Moderation</a>
+            <a href="../auth/login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section>
+            <h2>Moderation</h2>
+            <p>Tools for GameHub moderators.</p>
+        </section>
+
+        <!-- Add a game -->
+        <section>
+            <details>
+            <summary><h2>Add a Game</h2></summary>
+
+            <form id="add-game-form" method="post" novalidate>
+                <label for="game-title">Title:</label>
+                <input type="text" id="game-title" name="title" required>
+                <p class="field-error" id="error-game-title"></p>
+
+                <label for="game-description">Description:</label>
+                <textarea id="game-description" name="description" rows="4"></textarea>
+
+                <label for="game-genre">Genre:</label>
+                <input type="text" id="game-genre" name="genre">
+
+                <label for="game-platform">Platform:</label>
+                <input type="text" id="game-platform" name="platform">
+
+                <label for="game-release-date">Release date:</label>
+                <input type="date" id="game-release-date" name="release_date">
+
+                <label for="game-developer">Developer:</label>
+                <input type="text" id="game-developer" name="developer">
+
+                <label for="game-publisher">Publisher:</label>
+                <input type="text" id="game-publisher" name="publisher">
+
+                <label for="game-storefront-url">Store link:</label>
+                <input type="url" id="game-storefront-url" name="storefront_url" placeholder="https://">
+                <p class="field-error" id="error-game-storefront-url"></p>
+
+                <button type="submit">Add Game</button>
+            </form>
+
+            <p id="add-game-message" class="form-message" role="alert" hidden></p>
+            </details>
+        </section>
+
+        <!-- Promote a user to moderator -->
+        <section>
+            <details>
+            <summary><h2>Make a Moderator</h2></summary>
+            <p>Give a player moderator access.</p>
+
+            <form id="make-mod-form" method="post" novalidate>
+                <label for="make-mod-username">Username:</label>
+                <input type="text" id="make-mod-username" name="username" autocomplete="off" placeholder="Enter a username" required>
+                <p class="field-error" id="error-make-mod-username"></p>
+
+                <button type="submit">Make Moderator</button>
+            </form>
+
+            <p id="make-mod-message" class="form-message" role="alert" hidden></p>
+            </details>
+        </section>
+
+        <!-- Demote a moderator back to a normal user -->
+        <section>
+            <details>
+            <summary><h2>Remove a Moderator</h2></summary>
+            <p>Return a moderator to a standard user account.</p>
+
+            <form id="remove-mod-form" method="post" novalidate>
+                <label for="remove-mod-username">Username:</label>
+                <input type="text" id="remove-mod-username" name="username" autocomplete="off" placeholder="Enter a username" required>
+                <p class="field-error" id="error-remove-mod-username"></p>
+
+                <button type="submit">Remove Moderator</button>
+            </form>
+
+            <p id="remove-mod-message" class="form-message" role="alert" hidden></p>
+            </details>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GameHub - Gaming Community</p>
+    </footer>
+
+    <script type="module" src="../../nav.js"></script>
+    <script type="module" src="./moderation.js"></script>
+
+</body>
+</html>

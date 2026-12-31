@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GameHub - Game</title>
+
+    <link rel="stylesheet" href="../../main.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <h1>GameHub</h1>
+
+        <nav aria-label="Main navigation">
+            <a href="../home/index.html">Home</a>
+            <a href="../games/games.html">Games</a>
+            <a href="../forums/forums.html">Forums</a>
+            <a href="../rankings/rankings.html">Rankings</a>
+            <a href="../friends/friends.html">Friends</a>
+            <a href="../profile/profile.html">Profile</a>
+            <a href="../moderation/moderation.html" data-mod-only hidden>Moderation</a>
+            <a href="../auth/login.html">Login</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <p><a href="./games.html">&larr; Back to games</a></p>
+
+        <p id="game-message" class="form-message" role="alert" hidden></p>
+        <p id="game-loading">Loading game...</p>
+
+        <!-- Game details -->
+        <section id="game-details" hidden>
+            <h2 id="game-title"></h2>
+            <p id="game-meta"></p>
+            <p id="game-rating-summary"></p>
+            <p id="game-description"></p>
+            <p id="game-credits"></p>
+            <p><a id="game-store-link" target="_blank" rel="noopener noreferrer" hidden>View in store</a>
+               | <a id="game-rankings-link">View rankings</a></p>
+        </section>
+
+        <!-- Collection -->
+        <section id="collection-section" hidden>
+            <h2>Your Collection</h2>
+            <p id="collection-state"></p>
+
+            <form id="collection-form" novalidate>
+                <label for="collection-status">Status:</label>
+                <select id="collection-status" name="status"></select>
+                <button type="submit" id="collection-button">Add to collection</button>
+                <button type="button" id="collection-remove" hidden>Remove</button>
+            </form>
+
+            <p id="collection-message" class="form-message" role="alert" hidden></p>
+        </section>
+
+        <!-- Write a review -->
+        <section id="review-section" hidden>
+            <h2 id="review-heading">Write a Review</h2>
+
+            <form id="review-form" novalidate>
+                <label for="review-rating">Rating:</label>
+                <select id="review-rating" name="rating">
+                    <option value="">Choose a rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Okay</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Bad</option>
+                </select>
+                <p class="field-error" id="error-review-rating"></p>
+
+                <label for="review-text">Review:</label>
+                <textarea id="review-text" name="review_text" rows="4"></textarea>
+                <p class="field-error" id="error-review-text"></p>
+
+                <button type="submit" id="review-button">Post review</button>
+                <button type="button" id="review-delete" hidden>Delete my review</button>
+            </form>
+
+            <p id="review-message" class="form-message" role="alert" hidden></p>
+        </section>
+
+        <p id="guest-note" hidden>
+            <a href="../auth/login.html">Log in</a> to rate, review or add this game to your collection.
+        </p>
+
+        <!-- Reviews -->
+        <section>
+            <h2>Reviews</h2>
+            <p id="reviews-loading">Loading reviews...</p>
+            <div id="reviews-list"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>GameHub - Gaming Community</p>
+    </footer>
+
+    <script type="module" src="./game.js"></script>
+    <script type="module" src="../../nav.js"></script>
+
+</body>
+</html>
